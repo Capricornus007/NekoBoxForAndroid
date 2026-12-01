@@ -1011,6 +1011,7 @@ class BaseService {
             }
 
             val proxy = ProxyInstance(profile, this)
+            data.proxy = proxy
             BootReceiver.enabled = DataStore.persistAcrossReboot
 
             val connectingJob = GlobalScope.launch(
