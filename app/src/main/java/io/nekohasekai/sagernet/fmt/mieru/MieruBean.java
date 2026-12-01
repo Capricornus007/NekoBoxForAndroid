@@ -35,6 +35,12 @@ public class MieruBean extends AbstractBean {
     public String password;
     public Integer mtu;
 
+    // Mieru v3 native fields (server_ports list, mux/handshake/traffic pattern).
+    public String portRange;
+    public String multiplexing;
+    public String handshakeMode;
+    public String trafficPattern;
+
     @Override
     public void initializeDefaultValues() {
         super.initializeDefaultValues();
@@ -42,11 +48,16 @@ public class MieruBean extends AbstractBean {
         if (username == null) username = "";
         if (password == null) password = "";
         if (mtu == null) mtu = 1400;
+
+        if (portRange == null) portRange = "";
+        if (multiplexing == null) multiplexing = "";
+        if (handshakeMode == null) handshakeMode = "";
+        if (trafficPattern == null) trafficPattern = "";
     }
 
     @Override
     public void serialize(ByteBufferOutput output) {
-        output.writeInt(0);
+        output.writeInt(1);
         super.serialize(output);
         output.writeString(protocol);
         output.writeString(username);
@@ -54,6 +65,11 @@ public class MieruBean extends AbstractBean {
         if (protocol.equals("UDP")) {
             output.writeInt(mtu);
         }
+
+        output.writeString(portRange);
+        output.writeString(multiplexing);
+        output.writeString(handshakeMode);
+        output.writeString(trafficPattern);
     }
 
     @Override
@@ -65,6 +81,18 @@ public class MieruBean extends AbstractBean {
         password = input.readString();
         if (protocol.equals("UDP")) {
             mtu = input.readInt();
+        }
+
+        if (version >= 1) {
+            portRange = input.readString();
+            multiplexing = input.readString();
+            handshakeMode = input.readString();
+            trafficPattern = input.readString();
+        } else {
+            portRange = "";
+            multiplexing = "";
+            handshakeMode = "";
+            trafficPattern = "";
         }
     }
 

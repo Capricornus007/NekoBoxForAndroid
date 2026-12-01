@@ -4069,6 +4069,20 @@ public class SingBoxOptions {
 
     }
 
+
+    // Mieru v3 native outbound (sing-box fork already registers protocol/mieru).
+    // Fork API uses server_ports (list), not upstream's port_range string.
+    public static class Outbound_MieruOptions extends Outbound {
+        public String server;
+        public List<String> server_ports;
+        public String transport;
+        public String username;
+        public String password;
+        public String multiplexing;
+        public String handshake_mode;
+        public String traffic_pattern;
+        public Integer mtu;
+    }
     public static class Outbound_DirectOptions extends Outbound {
 
         // Generate note: nested type DialerOptions

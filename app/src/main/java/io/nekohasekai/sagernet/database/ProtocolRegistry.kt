@@ -181,7 +181,7 @@ object ProtocolRegistry {
             getBean = { it.mieruBean },
             setBean = { e, b -> e.mieruBean = b as MieruBean? },
             displayType = { "Mieru" },
-            needExternal = { true },
+            needExternal = { false },
             settingsActivityClass = MieruSettingsActivity::class.java,
         ),
         ProtocolDescriptor(
