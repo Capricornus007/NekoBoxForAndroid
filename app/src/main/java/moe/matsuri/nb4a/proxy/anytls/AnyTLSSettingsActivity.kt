@@ -28,6 +28,9 @@ class AnyTLSSettingsActivity : ProfileSettingsActivity<AnyTLSBean>() {
     private val realityPubKey = pbm.add(PreferenceBinding(Type.Text, "realityPubKey"))
     private val realityShortId = pbm.add(PreferenceBinding(Type.Text, "realityShortId"))
 
+    private val clientCertificate = pbm.add(PreferenceBinding(Type.Text, "clientCertificate"))
+    private val clientKey = pbm.add(PreferenceBinding(Type.Text, "clientKey"))
+
     override fun AnyTLSBean.init() {
         pbm.writeToCacheAll(this)
     }
@@ -43,6 +46,10 @@ class AnyTLSSettingsActivity : ProfileSettingsActivity<AnyTLSBean>() {
             setOnBindEditTextListener(EditTextPreferenceModifiers.Port)
         }
         findPreference<EditTextPreference>("password")!!.apply {
+            summaryProvider = PasswordSummaryProvider
+        }
+
+        findPreference<EditTextPreference>("clientKey")!!.apply {
             summaryProvider = PasswordSummaryProvider
         }
     }

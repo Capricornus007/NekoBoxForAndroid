@@ -2194,6 +2194,14 @@ public class SingBoxOptions {
         // Generate note: Listable
         public List<String> certificate_sha256;
 
+        public String client_certificate;
+
+        public String client_certificate_path;
+
+        public String client_key;
+
+        public String client_key_path;
+
         public OutboundECHOptions ech;
 
         public OutboundUTLSOptions utls;

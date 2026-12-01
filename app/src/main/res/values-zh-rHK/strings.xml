@@ -1169,4 +1169,7 @@ www.example.com 1.1.1.1 1.1.1.2</string>
     <string name="proton_tier_all">全部等級</string>
     <string name="proton_tier_level">等級 %1$d</string>
     <string name="proton_just_now">剛剛</string>
+    <string name="mtls_client_certificate">用戶憑證（mTLS）</string>
+    <string name="mtls_client_key">用戶私鑰（mTLS）</string>
+    <string name="mtls_field_dialog_hint">貼上 PEM 內容，或輸入絕對檔案路徑（例如 /path/to/client.pem）</string>
 </resources>

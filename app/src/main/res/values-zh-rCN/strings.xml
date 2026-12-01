@@ -1166,4 +1166,7 @@
     <string name="proton_tier_all">全部等级</string>
     <string name="proton_tier_level">等级 %1$d</string>
     <string name="proton_just_now">刚刚</string>
+    <string name="mtls_client_certificate">客户端证书（mTLS）</string>
+    <string name="mtls_client_key">客户端私钥（mTLS）</string>
+    <string name="mtls_field_dialog_hint">粘贴 PEM 内容或输入绝对路径（例如 /path/to/client.pem）</string>
 </resources>

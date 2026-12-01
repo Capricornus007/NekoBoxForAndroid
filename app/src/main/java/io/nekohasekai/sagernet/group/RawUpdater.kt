@@ -1122,6 +1122,16 @@ object RawUpdater : GroupUpdater() {
 
                                         "sni" -> bean.sni = opt.value.toString()
 
+                                        "client-certificate", "client-certificate-path" ->
+                                            bean.clientCertificate =
+                                                (opt.value as? List<*>)?.joinToString("\n") { it?.toString().orEmpty() }
+                                                    ?: opt.value.toString()
+
+                                        "client-key", "client-key-path" ->
+                                            bean.clientKey =
+                                                (opt.value as? List<*>)?.joinToString("\n") { it?.toString().orEmpty() }
+                                                    ?: opt.value.toString()
+
                                         "skip-cert-verify" ->
                                             bean.allowInsecure =
                                                 opt.value.toString() == "true"

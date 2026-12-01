@@ -1225,4 +1225,7 @@
     <string name="backup_decrypt_failed">Incorrect password or damaged backup. Nothing was restored.</string>
     <string name="subscription_custom_hwid_params">Custom HWID parameters</string>
     <string name="subscription_custom_hwid_params_summary">Format: hwid=value,os=value,osVersion=value,model=value. Leave empty to use this device values; when filled, only listed values are sent.</string>
+    <string name="mtls_client_certificate">Client Certificate (mTLS)</string>
+    <string name="mtls_client_key">Client Private Key (mTLS)</string>
+    <string name="mtls_field_dialog_hint">Paste PEM content or enter an absolute file path (e.g. /path/to/client.pem)</string>
 </resources>

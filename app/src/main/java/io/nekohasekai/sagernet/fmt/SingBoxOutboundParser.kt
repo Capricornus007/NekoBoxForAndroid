@@ -182,6 +182,9 @@ fun parseSingBoxOutbound(json: JSONObject): AbstractBean? {
                 realityShortId = tls.realityShortId
                 if (tls.enableECH) echConfig = tls.echConfig
                 allowInsecure = tls.allowInsecure
+
+                clientCertificate = tls.clientCertificate
+                clientKey = tls.clientKey
             }
         }
 
@@ -226,6 +229,9 @@ private class SingBoxTLSFields {
     var utlsFingerprint: String = ""
     var realityPubKey: String = ""
     var realityShortId: String = ""
+
+    var clientCertificate: String = ""
+    var clientKey: String = ""
     var enableECH: Boolean = false
     var echConfig: String = ""
     var echQueryServerName: String = ""
@@ -244,6 +250,19 @@ private fun JSONObject.parseSingBoxTLS(): SingBoxTLSFields? {
             is JSONArray -> cert.toStringList().joinToString("\n")
             else -> ""
         }
+
+        clientCertificate = tls.getStr("client_certificate_path")
+            ?: when (val cc = tls.opt("client_certificate")) {
+                is String -> cc
+                is JSONArray -> cc.toStringList().joinToString("\n")
+                else -> ""
+            }
+        clientKey = tls.getStr("client_key_path")
+            ?: when (val ck = tls.opt("client_key")) {
+                is String -> ck
+                is JSONArray -> ck.toStringList().joinToString("\n")
+                else -> ""
+            }
         tls.optJSONObject("utls")?.let {
             if (it.optBoolean("enabled", true)) {
                 utlsFingerprint = it.getStr("fingerprint") ?: ""

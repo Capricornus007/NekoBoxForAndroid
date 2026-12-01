@@ -64,6 +64,18 @@
             app:key="realityShortId"
             app:title="@string/reality_short_id"
             app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            app:dialogMessage="@string/mtls_field_dialog_hint"
+            app:icon="@drawable/ic_baseline_vpn_key_24"
+            app:key="clientCertificate"
+            app:title="@string/mtls_client_certificate"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            app:dialogMessage="@string/mtls_field_dialog_hint"
+            app:icon="@drawable/ic_settings_password"
+            app:key="clientKey"
+            app:title="@string/mtls_client_key" />
     </PreferenceCategory>
 
 </PreferenceScreen>
