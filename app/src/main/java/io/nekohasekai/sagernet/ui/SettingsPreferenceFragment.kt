@@ -447,7 +447,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
 
         ipv6Mode.onPreferenceChangeListener = reloadListener
 
-
         resolveDestination.onPreferenceChangeListener = reloadListener
         tunImplementation.onPreferenceChangeListener = reloadListener
         acquireWakeLock.onPreferenceChangeListener = reloadListener

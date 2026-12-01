@@ -9,7 +9,6 @@ import moe.matsuri.nb4a.SingBoxOptions
 import moe.matsuri.nb4a.utils.listByLineOrComma
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
-
 internal fun isCertificateFilePath(value: String): Boolean {
     val trimmed = value.trim()
     if (trimmed.isEmpty()) return false
