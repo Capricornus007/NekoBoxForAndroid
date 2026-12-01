@@ -661,15 +661,6 @@
     <string name="lan_sharing_requires_root">LAN 分享要 Root 權限</string>
     <string name="root_waiting_grant">請在 Root 管理 App 按允許</string>
     <string name="root_denied">NB4A 拿不到 Root 權限</string>
-    <string name="ebpf_diagnostics">eBPF 核心探測</string>
-    <string name="ebpf_diagnostics_summary_idle">尚未探測。</string>
-    <string name="ebpf_diagnostics_running">探測中…</string>
-    <string name="ebpf_diagnostics_copy">複製診斷結果</string>
-    <string name="ebpf_diagnostics_copied">已複製到剪貼簿</string>
-    <string name="ebpf_root_unavailable">找不到 root</string>
-    <string name="ebpf_no_sidecar">這個版本裡沒有 sing-box</string>
-    <string name="ebpf_probe_no_answer">探測沒有回應</string>
-    <string name="ebpf_probe_inconclusive">部分檢查沒有結果</string>
     <string name="tun_implementation_hev_override">已由「啟用 Hev TUN」接管，把那個開關關掉就能自己選</string>
     <string name="quick_clear_cache_restart">清除快取後重新啟動</string>
     <string name="auto_switch_timeout">逾時自動切換</string>

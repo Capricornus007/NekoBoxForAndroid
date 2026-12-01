@@ -78,13 +78,6 @@ import java.net.IDN
 
 const val TAG_MIXED = "mixed-in"
 
-// eBPF 第三條路的設備入站標籤（見 Key.MODE_EBPF）。沒有 VpnService，就沒有 tun，
-// 進程的連線是在內核裡被 cgroup/connect4 與 TC 改寫後送進這個入站的。
-const val TAG_EBPF = "ebpf-in"
-
-// eBPF 模式（tproxy 版）core 要監聽的埠；RootTProxyRules 裝的規則會把流量導到這裡。
-const val EBPF_TPROXY_PORT = 15345
-
 const val TAG_PROXY = "proxy"
 const val TAG_DIRECT = "direct"
 const val TAG_BYPASS = "bypass"
@@ -541,13 +534,9 @@ fun buildConfig(proxy: ProxyEntity, forTest: Boolean = false, forExport: Boolean
     val subscriptionResolvers = linkedMapOf<String, String>()
     val subscriptionGroups = mutableMapOf<Long, ProxyGroup?>()
     val isVPN = DataStore.serviceMode == Key.MODE_VPN
-    // eBPF 模式沒有 VpnService：裝置流量由內核裡的 eBPF 程式抓進 ebpf-in，
-    // 路由／DNS 規則對「裝置入站」的引用要跟著換標籤，否則掛在 tun-in 上的規則永遠命中不了。
-    val isEBPF = DataStore.serviceMode == Key.MODE_EBPF
     // hev 模式下没有 tun inbound，设备流量从 loopback 的 mixed 入站进来，
     // 路由/DNS 规则里的入站匹配要跟着改，否则规则挂在根本不存在的入站上。
     val deviceInboundTag = when {
-        isEBPF -> TAG_EBPF
         isVPN && DataStore.enableHevTun -> TAG_MIXED
         else -> "tun-in"
     }
@@ -642,18 +631,7 @@ fun buildConfig(proxy: ProxyEntity, forTest: Boolean = false, forExport: Boolean
         inbounds = mutableListOf()
 
         if (!forTest) {
-            if (isEBPF) {
-                // 2026-11-01：改回真 eBPF——eBPF 模式改用「root 外置 sing-box 二進制」跑 core
-                // （見 RootCoreRunner），root 進程有 CAP_NET_ADMIN，`type: ebpf`（內核 cgroup/TC
-                // 程式）可正常 attach；之前「tproxy 入站不需要 root」的假設是錯的，
-                // in-process libcore 綁 tproxy 埠會 EPERM（#83）。
-                inbounds.add(
-                    Inbound_EBPFOptions().apply {
-                        type = "ebpf"
-                        tag = TAG_EBPF
-                    },
-                )
-            } else if (isVPN && !DataStore.enableHevTun) {
+            if (isVPN && !DataStore.enableHevTun) {
                 inbounds.add(
                     Inbound_TunOptions().apply {
                         type = "tun"

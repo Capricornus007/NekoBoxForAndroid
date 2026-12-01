@@ -16,7 +16,6 @@ import io.nekohasekai.sagernet.SagerNet
 import io.nekohasekai.sagernet.aidl.ISagerNetService
 import io.nekohasekai.sagernet.aidl.ISagerNetServiceCallback
 import io.nekohasekai.sagernet.bg.proto.ProxyInstance
-import io.nekohasekai.sagernet.bg.proto.RootProxyInstance
 import io.nekohasekai.sagernet.bg.proto.TAILSCALE_READY_TIMEOUT_MS
 import io.nekohasekai.sagernet.bg.proto.configuredProbe
 import io.nekohasekai.sagernet.bg.proto.networkProbe
@@ -205,8 +204,6 @@ class BaseService {
             if (state == s && msg == null) return
             if (s == State.Stopping || s == State.Stopped) {
                 stopGate.onEnterStopState()
-                // 2026-11-01：改回真 eBPF（type:ebpf）後，流量由內核 eBPF 程式在 cgroup 層
-                // 捕獲，不再需要 RootTProxyRules 的 TPROXY 規則（裝了反而把流量導向沒人聽的埠）。
             }
             if (s == State.Connecting || s == State.Stopping) TailscaleSessionController.stopAllAdmission()
             state = s
@@ -330,14 +327,6 @@ class BaseService {
 
         override fun urlTest(): Int {
             val proxy = data?.proxy
-            // eBPF 模式沒有 in-process box，改走外置 core 的 mixed 入口實測。
-            if (proxy is RootProxyInstance) {
-                return try {
-                    proxy.mixedDelay(DataStore.connectionTestURL, DataStore.connectionTestTimeout)
-                } catch (e: Exception) {
-                    error(Protocols.genFriendlyMsg(e.readableMessage))
-                }
-            }
             val box = proxy?.safeBox ?: error("core not started")
             return try {
                 Libcore.urlTest(
@@ -385,10 +374,6 @@ class BaseService {
                 ?: proxy.config.tailscaleEndpoints[profileId]?.tag
                 ?: error(PROFILE_NOT_RUNNING)
             return try {
-                if (proxy is RootProxyInstance) {
-                    // 同上：外置 core 的節點延遲由 Clash API 回報，不碰 box。
-                    return proxy.clashDelay(tag, DataStore.connectionTestURL, DataStore.connectionTestTimeout)
-                }
                 awaitTailscaleNodes(proxy, profileId)
                 Libcore.urlTestOutbound(proxy.safeBox ?: error("core not started"), tag, DataStore.connectionTestURL, DataStore.connectionTestTimeout)
             } catch (e: Exception) {
@@ -421,7 +406,7 @@ class BaseService {
             val proxy = data?.proxy ?: return "{\"groups\":[]}"
             if (!proxy.isInitialized()) return "{\"groups\":[]}"
             return proxy.safeBox?.runtimeDiagnostics(historyQuery)
-                ?: error("eBPF mode: core diagnostics not available")
+                ?: error("core diagnostics not available")
         }
 
         override fun networkProbe(expectedProfileId: Long, direct: Boolean, domain: String, dnsTarget: String): String {
@@ -437,7 +422,7 @@ class BaseService {
                 proxy.config.profileTagMap[proxy.profile.id] ?: error("Proxy outbound is unavailable")
             }
             return proxy.safeBox?.networkProbe(tag, domain, dnsTarget)
-                ?: error("eBPF mode: network probe not available")
+                ?: error("network probe not available")
         }
 
         override fun configuredProbe(expectedProfileId: Long, tag: String, dnsTag: String, httpsUrl: String): String {
@@ -446,7 +431,7 @@ class BaseService {
             val proxy = current.proxy ?: error("Core is not running")
             check(current.state == State.Connected && proxy.isInitialized() && DataStore.currentProfile == expectedProfileId) { "Profile is no longer active" }
             return proxy.safeBox?.configuredProbe(tag, dnsTag, httpsUrl)
-                ?: error("eBPF mode: configured probe not available")
+                ?: error("configured probe not available")
         }
 
         fun stateChanged(s: State, msg: String?) = launch {
@@ -1034,14 +1019,7 @@ class BaseService {
                 return null
             }
 
-            val proxy = if (DataStore.serviceMode == Key.MODE_EBPF) {
-                // 2026-11-01：eBPF 用 root 外置 core（真 eBPF，type:ebpf）；
-                // in-process libcore 是 u0_axxx，綁埠會 EPERM（#83）。
-                RootProxyInstance(profile, this)
-            } else {
-                ProxyInstance(profile, this)
-            }
-            data.proxy = proxy
+            val proxy = ProxyInstance(profile, this)
             BootReceiver.enabled = DataStore.persistAcrossReboot
 
             val connectingJob = GlobalScope.launch(

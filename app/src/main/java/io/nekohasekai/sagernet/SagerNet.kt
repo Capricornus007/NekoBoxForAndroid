@@ -120,6 +120,8 @@ class SagerNet :
                 DataStore.dynamicColors = false
                 DataStore.uiDesignVersion = 1
             }
+            // eBPF 模式已移除；曾選過 ebpf 的舊設定導回 VPN，避免 serviceClass 落到 UnknownError。
+            if (DataStore.serviceMode == "ebpf") DataStore.serviceMode = Key.MODE_VPN
             Theme.apply(this)
             Theme.applyNightTheme()
             AppLocale.apply()

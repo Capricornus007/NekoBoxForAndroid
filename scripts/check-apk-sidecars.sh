@@ -9,9 +9,9 @@
 # 用法：check-apk-sidecars.sh <apk> [<apk> ...]
 set -euo pipefail
 
-# 每顆都要在包裡的 sidecar。新增第三條路的 core（libsingbox.so）跟 Proton 的取節點
-# 子行程同類：缺了對應功能就完全不能用，所以一律「缺即紅」，不設計降級路徑。
-SIDECARS=(libprotonvpn.so libsingbox.so)
+# 每顆都要在包裡的 sidecar（Proton 的取節點用）。缺了對應功能就完全不能用，
+# 所以一律「缺即紅」，不設計降級路徑。
+SIDECARS=(libprotonvpn.so)
 
 if [ "$#" -eq 0 ]; then
   echo "::error::check-apk-sidecars.sh 沒有拿到任何 APK 路徑" >&2
@@ -47,7 +47,6 @@ for apk in "$@"; do
   for sidecar in "${SIDECARS[@]}"; do
     case $sidecar in
       libprotonvpn.so) reason="Proton 取節點頁完全不能用" ;;
-      libsingbox.so) reason="eBPF 第三條路完全起不來（root core 不在包裡）" ;;
       *) reason="對應功能完全不能用" ;;
     esac
     missing=""

@@ -69,19 +69,17 @@ abstract class BoxInstance(
         recoveryEnabled = enableOlcrtcRecovery,
     )
 
-    // open：eBPF 模式（RootProxyInstance）沒有 in-process box，它的「已初始化」定義是
-    // 「設定已生成且外置 root core 活著」，所以這條得讓子類改寫。
+    // open：留給子類改寫「已初始化」的定義。
     open fun isInitialized(): Boolean = ::config.isInitialized && ::box.isInitialized
 
-    // open：流量來源的可插入點。回 null 走 box.queryStats；外置 core 回它自己的輪詢實作。
+    // open：流量來源的可插入點。回 null 走 box.queryStats。
     open fun trafficQueryOverride(): ((String, String) -> Long)? = null
 
     // Kotlin 只允許在宣告 lateinit 的同一個類/檔案裡用 `::config.isInitialized`
     // （backing field 對子類不可見），所以子類要問「設定好了沒」得走這個存取器。
     protected fun isConfigReady(): Boolean = ::config.isInitialized
 
-    // eBPF（RootProxyInstance）模式下 libcore box 永不初始化；需要摸 box 的呼叫端
-    // 一律走這個可空存取器，直接讀 lateinit 屬性會拋 UninitializedPropertyAccessException。
+    // 需要摸 box 的呼叫端走這個可空存取器，直接讀 lateinit 屬性會拋 UninitializedPropertyAccessException。
     val safeBox: libcore.BoxInstance?
         get() = if (::box.isInitialized) box else null
 
