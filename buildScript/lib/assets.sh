@@ -8,12 +8,12 @@ set -o pipefail
 #   （curl: (22) The requested URL returned error: 404 → exit 22，不是編譯錯）。
 #   geoip 那顆 20260712 目前仍 200。下次再紅就是同一個原因：抬版本＋換下面那串實際算出的
 #   SHA256（必須真下載後 sha256sum 取，不能憑空填——本檔的校驗就是防上游偷換檔）。
-GEOIP_VERSION="${GEOIP_VERSION:-20260712}"
-GEOIP_SHA256="${GEOIP_SHA256:-d5b99682b8744cd8985812869afa6b2feedad01ab4fbbef65e16c68ad92bd29c}"
-GEOSITE_VERSION="${GEOSITE_VERSION:-20261024005255}"
+GEOIP_VERSION="${GEOIP_VERSION:-20261112}"
+GEOIP_SHA256="${GEOIP_SHA256:-0da32148f688ba65c0c6b2e2e0b1e6261802534819545d6fd2e3c8e71322825e}"
+GEOSITE_VERSION="${GEOSITE_VERSION:-20261130013709}"
 # 2026-10-25 修：原填 4874a7ec… 是憑空錯值，CI 實下到 geosite.db 為 866fbe96…。
 # 本機重新 curl 同一 tag（3900465 bytes）sha256sum 核對 = 866fbe96…，與 CI 一致，改正。
-GEOSITE_SHA256="${GEOSITE_SHA256:-866fbe96ee60ad9b1ce4fb14957d94fec33fb8122f06a727726df4e4871506e0}"
+GEOSITE_SHA256="${GEOSITE_SHA256:-b057038516146e7d65deb64bf202dafefe30b836965002025602a800ee42d78c}"
 
 sha256_tool() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | awk '{print $1}'
