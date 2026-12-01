@@ -82,7 +82,7 @@
 # 修法是把上游那兩行原值補回（不是跑 go mod tidy——tidy 會順帶刪掉我方 fork replace 的條目）。
 # 補完雜湊後換成「updates to go.mod needed」：同一組 tag 用 -mod=mod 解圖，Go 把 x/tools 抬到
 # v0.52.0（合併後的圖裡有人要求它），所以 1572fe6ab 那筆同時把它寫進 go.mod/go.sum。
-export COMMIT_SING_BOX="d8112cbf872ed5ba6f248cbf9701a2c35f5dee33"
+export COMMIT_SING_BOX="9a6a041c7736"
 # Human-readable sing-box version for the About screen. Pinned alongside the commit so the
 # build does not depend on tags being present in the CI clone (git describe there only
 # resolves a bare hash). Update this together with COMMIT_SING_BOX.
@@ -93,7 +93,7 @@ export COMMIT_SING_BOX="d8112cbf872ed5ba6f248cbf9701a2c35f5dee33"
 # SINGBOX_VERSION 要一起改，scripts/check-core-pins.sh 段 1c 就是抓這個的——
 # 「Update sing-box core」那條 bot 只会盲目 +1 計數（它上一輪還寫 alpha.11-mod.41，
 # 就是沒跟上基號換代），換代要人對。
-export VERSION_SING_BOX="1.15.0-alpha.13-mod.12"
+export VERSION_SING_BOX="1.15.0-alpha.15-mod.1"
 export COMMIT_LIBNEKO="1dad84547be59ff2ec5ed7bd2339b0441929edfd"
 # wireguard-go includes the fd-path I/O activity callback API used by newer
 # sing-quic/quic-go integrations. This fork branch also fixes the callback to
@@ -103,7 +103,7 @@ export COMMIT_LIBNEKO="1dad84547be59ff2ec5ed7bd2339b0441929edfd"
 # API），而 sing-box/go.mod 那側的 replace 本來就指到 aceae72d —— 這個 pin 留在 1eabb449 會造成
 # 「本機用 sibling checkout 編得過、CI 用這個 commit 編不過」（CI 實測報 q.peer.WritePackets undefined）。
 # 兩邊必須是同一個 commit。
-export COMMIT_WIREGUARD_GO="cb3f78f1915c2b2a5c44413482c7ade64b99bdf0"
+export COMMIT_WIREGUARD_GO="b6514f4dc63f"
 # 歷史：2026-09-27 曾推到 d5db986（吃下 upstream/dev 的 client API（SetKeepIdleConnections /
 # CloseIdleConnections / ContextWithKeepSession），現值見下方 export。上游 6a3a24d 那個 port hopping 修復我方早已以
 # 32c2895 合併、又在 a8f70b4 把目的地判斷從 IsFqdn 改成 IsDomain，所以 hop.go 那處衝突保留我方。
@@ -119,6 +119,6 @@ export COMMIT_WIREGUARD_GO="cb3f78f1915c2b2a5c44413482c7ade64b99bdf0"
 # wireguard-go 與 sing-quic 是 check-core-pins.sh 段 1 的硬配對，所以同輪把
 # sing-box 的 go.mod 與 libcore/go.mod 一起抬（見 sing-box e9c87b01）。
 # trusttunnel 那筆是它自己合併上游 dev 3 條之後的 f90a48e。
-export COMMIT_SING_QUIC="3f72bc0d75eba20781a46d3b96b1119219fdc1ff"
+export COMMIT_SING_QUIC="d101fd655fda"
 export COMMIT_SING_JUICITY="33e0fde5980ffc99ea19a678cc490bd7414c4709"
 export COMMIT_SING_TRUSTTUNNEL="660f39539f7018418fe85181700c09bdc8475959"

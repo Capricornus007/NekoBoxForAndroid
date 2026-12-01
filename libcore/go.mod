@@ -183,22 +183,22 @@ require (
 
 replace github.com/matsuridayo/libneko => github.com/Capricornus007/libneko v0.0.0-20261011114030-1dad84547be5
 
-replace github.com/amnezia-vpn/amneziawg-go/v3 => github.com/Capricornus007/amneziawg-go/v3 v3.1.20261008-mod.5
+replace github.com/amnezia-vpn/amneziawg-go/v3 => github.com/Capricornus007/amneziawg-go/v3 v3.1.20261008-mod.5.0.20261201040409-f7f010278373
 
 replace github.com/sagernet/sing-box => ../../sing-box
 
-replace github.com/sagernet/sing-vmess => github.com/Capricornus007/sing-vmess v0.2.8-mod.1-nb4a.0.20261023034519-134c8fa39a32
+replace github.com/sagernet/sing-vmess => github.com/Capricornus007/sing-vmess v0.2.9-0.20261201110220-7c66b60db535
 
 // sing-juicity was renamed dyhkwong -> exclavenetwork at v0.1.x; the import path
 // in libcore stays dyhkwong. v0.1.4 targets quic-go v0.59 / sing v0.8 / sing-quic v0.6.1.
 replace github.com/dyhkwong/sing-juicity => github.com/exclavenetwork/sing-juicity v0.1.4
 
-replace github.com/sagernet/sing-snell => github.com/Capricornus007/sing-snell v0.0.0-20261023034450-2a45f12a2599
+replace github.com/sagernet/sing-snell => github.com/Capricornus007/sing-snell v0.0.0-20261201113614-a49c954db5b8
 
 replace github.com/sagernet/wireguard-go => ../../wireguard-go
 
 // replace github.com/sagernet/sing-quic => github.com/matsuridayo/sing-quic v0.0.0-20241009042333-b49ce60d9b36
-replace github.com/sagernet/sing-quic => github.com/Capricornus007/sing-quic v0.7.0-beta.2.0.20261023050252-3f72bc0d75eb
+replace github.com/sagernet/sing-quic => github.com/Capricornus007/sing-quic v0.7.1-0.20261201110240-d101fd655fda
 
 // replace github.com/sagernet/sing => ../../sing
 
@@ -209,19 +209,19 @@ replace github.com/sagernet/sing-quic => github.com/Capricornus007/sing-quic v0.
 // sing-quic: SagerNet 版には sing-box 1.14.x が必要とする realm PortMapping が含まれる。
 // replace github.com/sagernet/sing-quic => github.com/hawkff/sing-quic v0.6.2-0.20260630192917-42e8810bc4b8
 
-replace github.com/sagernet/sing-tun => github.com/Capricornus007/sing-tun v0.9.6-sing-box-fork.0.20261103042502
+replace github.com/sagernet/sing-tun => github.com/Capricornus007/sing-tun v0.9.7-0.20261201173505-10f190193c77
 
-replace github.com/sagernet/quic-go => github.com/Capricornus007/quic-go v0.61.0-sing-box-mod.9.0.20261023034407-c7b0124a13f8
+replace github.com/sagernet/quic-go => github.com/Capricornus007/quic-go v0.61.0-sing-box-mod.9.0.20261201042754-39537a1897e6
 
-replace github.com/sagernet/sing-mux => github.com/Capricornus007/sing-mux v0.3.7-0.20261023034436-b5ac5e2ea4b4
+replace github.com/sagernet/sing-mux => github.com/Capricornus007/sing-mux v0.3.7-0.20261201113555-9a452aa71dcb
 
-replace github.com/metacubex/utls => github.com/Capricornus007/utls v1.8.8-0.20261023032810-2c28a526ca61
+replace github.com/metacubex/utls => github.com/Capricornus007/utls v1.8.8-0.20261201123526-f33dc7be4449
 
 replace github.com/exclavenetwork/sing-juicity => ../../sing-juicity
 
 replace github.com/xchacha20-poly1305/sing-trusttunnel => ../../sing-trusttunnel
 
-replace github.com/sagernet/sing => github.com/Capricornus007/sing v0.9.5-0.20261023032553-61708a50b695
+replace github.com/sagernet/sing => github.com/Capricornus007/sing v0.9.5-0.20261201110200-cb399f4820bf
 
 // sing-shadowquic 復刻到自有 fork（與 sing 家族其他包一致），跟 Capricornus007/sing-shadowquic main。
 replace github.com/exclavenetwork/sing-shadowquic => github.com/Capricornus007/sing-shadowquic v0.0.0-20260904152941-03a261e772e4
@@ -229,9 +229,9 @@ replace github.com/exclavenetwork/sing-shadowquic => github.com/Capricornus007/s
 // 與 sing-box/go.mod 保持同一條：v3 的 amneziawg 會拉 gvisor.dev/gvisor，
 // 我方實際用的是 Capricornus007/gvisor-awg（AWG 改過的那版）；
 // replace 只在主模組生效，libcore 這個主模組必須自己寫一遍。
-replace gvisor.dev/gvisor => github.com/Capricornus007/gvisor-awg v0.0.0-20261023032907-eaadebffb9ac
+replace gvisor.dev/gvisor => github.com/Capricornus007/gvisor-awg v0.0.0-20261124114402-15b687d7ccf7
 
 // 同一個理由：libcore/tailscale*.go 直接 import github.com/sagernet/tailscale/{ipn,net/tsaddr,net/netmon}，
 // 而 sing-box 已把該模組換成我方 fork。少了這條，APK 裡的 tailscale 就會編上游原版，
 // 跟 sing-box/protocol/tailscale 測過的不是同一份代碼。
-replace github.com/sagernet/tailscale => github.com/Capricornus007/tailscale v1.102.1-sing-box-1.14-mod.5.0.20261023034533-b3c1784682e2
+replace github.com/sagernet/tailscale => github.com/Capricornus007/tailscale v1.102.1-sing-box-1.14-mod.5.0.20261201110500-7165de687d6b
