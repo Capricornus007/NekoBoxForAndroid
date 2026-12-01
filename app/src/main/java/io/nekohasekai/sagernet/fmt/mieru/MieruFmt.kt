@@ -73,31 +73,32 @@ fun MieruBean.buildMieruConfig(port: Int): String {
  * 原生 Mieru v3 outbound（sing-box fork 內建 protocol/mieru）。
  * fork 的 option 用 server_ports（list），不是上游 port_range 字串。
  */
-fun buildSingBoxOutboundMieruBean(bean: MieruBean): SingBoxOptions.Outbound_MieruOptions {
-    return SingBoxOptions.Outbound_MieruOptions().apply {
-        type = "mieru"
-        server = bean.finalAddress
-        val ports = bean.portRange?.trim()?.takeIf { it.isNotBlank() }
-        if (ports != null) {
-            // 支援 "1000,1001" 或 "1000-1005"；fork server_ports 是 list
-            server_ports = ports.split(',', ':').flatMap { part ->
-                val range = part.trim().split('-')
-                if (range.size == 2) {
-                    val a = range[0].toIntOrNull(); val b = range[1].toIntOrNull()
-                    if (a != null && b != null && b >= a) (a..b).map { it.toString() } else listOf(part.trim())
-                } else listOf(part.trim())
+fun buildSingBoxOutboundMieruBean(bean: MieruBean): SingBoxOptions.Outbound_MieruOptions = SingBoxOptions.Outbound_MieruOptions().apply {
+    type = "mieru"
+    server = bean.finalAddress
+    val ports = bean.portRange?.trim()?.takeIf { it.isNotBlank() }
+    if (ports != null) {
+        // 支援 "1000,1001" 或 "1000-1005"；fork server_ports 是 list
+        server_ports = ports.split(',', ':').flatMap { part ->
+            val range = part.trim().split('-')
+            if (range.size == 2) {
+                val a = range[0].toIntOrNull()
+                val b = range[1].toIntOrNull()
+                if (a != null && b != null && b >= a) (a..b).map { it.toString() } else listOf(part.trim())
+            } else {
+                listOf(part.trim())
             }
-        } else {
-            server_ports = listOf(bean.finalPort.toString())
         }
-        transport = if (bean.protocol.equals("UDP", ignoreCase = true)) "UDP" else "TCP"
-        username = bean.username
-        password = bean.password
-        bean.multiplexing?.takeIf { it.isNotBlank() }?.let { multiplexing = it }
-        bean.handshakeMode?.takeIf { it.isNotBlank() }?.let { handshake_mode = it }
-        bean.trafficPattern?.takeIf { it.isNotBlank() }?.let { traffic_pattern = it }
-        if (bean.protocol.equals("UDP", ignoreCase = true) && bean.mtu != null && bean.mtu!! in 1280..1500) {
-            mtu = bean.mtu
-        }
+    } else {
+        server_ports = listOf(bean.finalPort.toString())
+    }
+    transport = if (bean.protocol.equals("UDP", ignoreCase = true)) "UDP" else "TCP"
+    username = bean.username
+    password = bean.password
+    bean.multiplexing?.takeIf { it.isNotBlank() }?.let { multiplexing = it }
+    bean.handshakeMode?.takeIf { it.isNotBlank() }?.let { handshake_mode = it }
+    bean.trafficPattern?.takeIf { it.isNotBlank() }?.let { traffic_pattern = it }
+    if (bean.protocol.equals("UDP", ignoreCase = true) && bean.mtu != null && bean.mtu!! in 1280..1500) {
+        mtu = bean.mtu
     }
 }
