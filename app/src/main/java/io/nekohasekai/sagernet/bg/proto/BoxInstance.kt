@@ -301,10 +301,6 @@ abstract class BoxInstance(
                             "client",
                         )
 
-                        if (bean.protocol == HysteriaBean.PROTOCOL_FAKETCP) {
-                            commands.addAll(0, listOf("su", "-c"))
-                        }
-
                         processes.start(commands)
                     }
 

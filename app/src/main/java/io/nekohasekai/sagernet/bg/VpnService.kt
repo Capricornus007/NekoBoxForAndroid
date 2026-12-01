@@ -16,7 +16,6 @@ import io.nekohasekai.sagernet.fmt.hysteria.HysteriaBean
 import io.nekohasekai.sagernet.fmt.wireguard.WireGuardBean
 import io.nekohasekai.sagernet.fmt.wireguard.normalizeWireGuardLocalAddresses
 import io.nekohasekai.sagernet.ktx.*
-import io.nekohasekai.sagernet.root.RootLanSharing
 import io.nekohasekai.sagernet.ui.VpnRequestActivity
 import io.nekohasekai.sagernet.utils.Subnet
 import moe.matsuri.nb4a.hevtun.HevTunRuntime
@@ -76,7 +75,6 @@ class VpnService :
     @Suppress("EXPERIMENTAL_API_USAGE")
     override suspend fun killProcesses() {
         HevTunRuntime.stop()
-        RootLanSharing.stopClientSharing(this)
         conn?.close()
         conn = null
         super.killProcesses()

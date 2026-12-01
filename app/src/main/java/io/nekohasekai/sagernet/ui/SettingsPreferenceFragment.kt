@@ -23,8 +23,6 @@ import io.nekohasekai.sagernet.database.NetworkSettingsHistory
 import io.nekohasekai.sagernet.database.preference.EditTextPreferenceModifiers
 import io.nekohasekai.sagernet.fmt.directFallbackConfig
 import io.nekohasekai.sagernet.ktx.*
-import io.nekohasekai.sagernet.root.RootLanSharing
-import io.nekohasekai.sagernet.root.RootManager
 import io.nekohasekai.sagernet.utils.AppLocale
 import io.nekohasekai.sagernet.utils.Theme
 import io.nekohasekai.sagernet.widget.enableCollapsibleCategories
@@ -449,69 +447,6 @@ class SettingsPreferenceFragment : PreferenceFragmentCompat() {
 
         ipv6Mode.onPreferenceChangeListener = reloadListener
 
-        // LAN 分享是 root 改 iptables + ip rule，原本只在連線（BaseService.lateInit）時套用、
-        // 只在隧道關閉時拆除，而且這個開關完全沒掛 listener：開 ON 沒反應，關 OFF 後防火牆規則
-        // 還留著（熱點上的人繼續走隧道）。這裡直接對稱起／拆，避免用重啟服務把使用者的連線全部打掉。
-        findPreference<SwitchPreferenceCompat>(
-            Key.LAN_SHARING,
-        )!!.setOnPreferenceChangeListener { preference, newValue ->
-            val enabled = newValue as Boolean
-            runOnDefaultDispatcher {
-                try {
-                    // :bg 起會立刻回讀設定，先讓寫入落盤
-                    DataStore.configurationStore.awaitWrites()
-                } catch (e: Exception) {
-                    Logs.w(e)
-                }
-                // root 不可用時原本的狀態是「開關打開、什麼都沒發生、只在日誌留一行 warning」，
-                // 使用者會以為已經生效。探測 root 要起 su 進程（可能要等人按允許）不能放主執行緒，
-                // 所以先讓它打開、探不到再退回並說明原因。
-                // 這裡要分三種失敗：沒装 su、被明確拒絕、以及 su 卡在授權視窗等人按允許——
-                // 後兩者給同一句話的話，使用者會以為自己「沒有 root」而去找別的方案。
-                if (enabled && !RootManager.cachedRoot()) {
-                    val status = RootManager.refreshDetailed {
-                        runOnMainDispatcher {
-                            if (isAdded) {
-                                Toast.makeText(
-                                    requireContext(),
-                                    R.string.root_waiting_grant,
-                                    Toast.LENGTH_SHORT,
-                                ).show()
-                            }
-                        }
-                    }
-                    if (status != RootManager.Status.GRANTED) {
-                        runOnMainDispatcher {
-                            (preference as SwitchPreferenceCompat).isChecked = false
-                            if (isAdded) {
-                                Toast.makeText(
-                                    requireContext(),
-                                    when (status) {
-                                        RootManager.Status.DENIED -> R.string.root_denied
-                                        RootManager.Status.WAITING -> R.string.root_waiting_grant
-                                        else -> R.string.lan_sharing_requires_root
-                                    },
-                                    Toast.LENGTH_SHORT,
-                                ).show()
-                            }
-                        }
-                        return@runOnDefaultDispatcher
-                    }
-                }
-                // 隧道沒在跑時不動作：此時沒有可分享的進程，設定留給下次連線由 lateInit 套用。
-                if (DataStore.serviceState.canStop) {
-                    // 不去判回傳值：startClientSharing 回 false 只代表「已在跑」（無害）；
-                    // root 不可用已在上面擋掉了，這裡不會再走到那條 Logs.w 分支。
-                    // stopClientSharing 未啟動時是安全空轉。
-                    if (enabled) {
-                        RootLanSharing.startClientSharing(SagerNet.application)
-                    } else {
-                        RootLanSharing.stopClientSharing(SagerNet.application)
-                    }
-                }
-            }
-            true
-        }
 
         resolveDestination.onPreferenceChangeListener = reloadListener
         tunImplementation.onPreferenceChangeListener = reloadListener

@@ -21,12 +21,12 @@ if [ -z "$ANDROID_NDK_HOME" ]; then
   exit 1
 fi
 
-MDVPN_REPO="${MDVPN_REPO:-https://github.com/hawkff/MasterDnsVPN.git}"
+MDVPN_REPO="${MDVPN_REPO:-https://github.com/masterking32/MasterDnsVPN.git}"
 # Pin to an immutable commit for reproducible sidecar builds. MDVPN_REF may be a
 # branch (dev convenience) or a commit SHA; MDVPN_COMMIT, when set, overrides it
 # and is fetched/checked out exactly. Default pins the known-good commit.
-MDVPN_REF="${MDVPN_REF:-android-vpnservice-protect-hook}"
-MDVPN_COMMIT="${MDVPN_COMMIT:-d481d72d4b86783a87d536c214d2c68cc4e9320e}"
+MDVPN_REF="${MDVPN_REF:-master}"
+MDVPN_COMMIT="${MDVPN_COMMIT:-7198b45b86c7def2e226e41bcca3eca8ca2ea502}"
 MDVPN_FETCH="${MDVPN_COMMIT:-$MDVPN_REF}"
 
 DEPS="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
