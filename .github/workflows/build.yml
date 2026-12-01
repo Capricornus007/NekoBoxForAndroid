@@ -128,6 +128,7 @@ jobs:
       - name: Verify Sidecar Artifacts
         run: |
           for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+          for so in libmieru.so libmasterdnsvpn.so libnaive.so libolcrtc.so; do
               if [ ! -f "app/executableSo/$abi/$so" ]; then
                 echo "Error: missing app/executableSo/$abi/$so (sidecar artifact missing)" >&2
                 exit 1
