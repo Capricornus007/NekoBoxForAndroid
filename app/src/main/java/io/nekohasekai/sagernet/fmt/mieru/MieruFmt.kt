@@ -18,8 +18,8 @@
 
 package io.nekohasekai.sagernet.fmt.mieru
 
-import moe.matsuri.nb4a.SingBoxOptions
 import io.nekohasekai.sagernet.ktx.toStringPretty
+import moe.matsuri.nb4a.SingBoxOptions
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -73,8 +73,8 @@ fun MieruBean.buildMieruConfig(port: Int): String {
  * 原生 Mieru v3 outbound（sing-box fork 內建 protocol/mieru）。
  * fork 的 option 用 server_ports（list），不是上游 port_range 字串。
  */
-fun buildSingBoxOutboundMieruBean(bean: MieruBean): SingBoxOptions.Outbound_MieruOptions =
-    SingBoxOptions.Outbound_MieruOptions().apply {
+fun buildSingBoxOutboundMieruBean(bean: MieruBean): SingBoxOptions.Outbound_MieruOptions {
+    return SingBoxOptions.Outbound_MieruOptions().apply {
         type = "mieru"
         server = bean.finalAddress
         val ports = bean.portRange?.trim()?.takeIf { it.isNotBlank() }
@@ -100,3 +100,4 @@ fun buildSingBoxOutboundMieruBean(bean: MieruBean): SingBoxOptions.Outbound_Mier
             mtu = bean.mtu
         }
     }
+}
