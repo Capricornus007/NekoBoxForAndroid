@@ -7,7 +7,7 @@ on:
 env:
   MIERU_VERSION: v3.34.1
   MDVPN_REF: master
-y98b45b86c7def2e226e41bcca3eca8ca2ea502
+  MDVPN_COMMIT: 7198b45b86c7def2e226e41bcca3eca8ca2ea502
   NAIVE_VERSION: v154.0.8037.49-5
   OLCRTC_REPO: https://github.com/hawkff/olcrtc.git
   OLCRTC_COMMIT: ad5cc1e3d60b657b15ccd26f8db91395bf9630d0
