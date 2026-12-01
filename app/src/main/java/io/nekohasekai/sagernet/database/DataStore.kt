@@ -122,7 +122,6 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var spoofUserAgent by configurationStore.string(Key.SPOOF_USER_AGENT) { "" }
     var autoSelectLowestLatency by configurationStore.boolean(Key.AUTO_SELECT_LOWEST_LATENCY)
 
-
     // isai：Clash API（外部面板存取）；clashApiSecret 走下面的自定義 getter（懶生成）。
     var enableClashAPI by configurationStore.boolean(Key.ENABLE_CLASH_API)
 

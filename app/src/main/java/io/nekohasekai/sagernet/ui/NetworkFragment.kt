@@ -21,6 +21,5 @@ class NetworkFragment : NamedFragment(R.layout.layout_network) {
         }
         binding.trafficChartCard.setOnClickListener(openTrafficChart)
         binding.trafficChartBtn.setOnClickListener(openTrafficChart)
-
     }
 }
