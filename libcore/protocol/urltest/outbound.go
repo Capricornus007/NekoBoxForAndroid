@@ -160,8 +160,8 @@ func (s *URLTest) All() []string {
 	return s.tags
 }
 
-func (s *URLTest) References() []string {
-	return s.tags
+func (s *URLTest) References() ([]string, []string) {
+	return s.tags, nil
 }
 
 func (s *URLTest) URLTest(ctx context.Context) (map[string]uint16, error) {

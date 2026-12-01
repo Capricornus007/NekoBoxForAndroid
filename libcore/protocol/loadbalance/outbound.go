@@ -86,8 +86,8 @@ func NewLoadBalance(ctx context.Context, router adapter.Router, logger log.Conte
 // References reports every member, not just the last picked one: route/reference.go feeds
 // this into SetKeepIdleConnections, so a member left out of it would have its idle
 // connection pool dropped even though the group keeps routing to it.
-func (s *LoadBalance) References() []string {
-	return s.tags
+func (s *LoadBalance) References() ([]string, []string) {
+	return s.tags, nil
 }
 
 func (s *LoadBalance) Start() error {
