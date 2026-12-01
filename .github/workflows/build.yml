@@ -11,8 +11,6 @@ env:
   NAIVE_VERSION: v154.0.8037.49-5
   OLCRTC_REPO: https://github.com/hawkff/olcrtc.git
   OLCRTC_COMMIT: ad5cc1e3d60b657b15ccd26f8db91395bf9630d0
-  PROTON_REPO: https://github.com/ProtonVPN/go-vpn-lib.git
-  PROTON_COMMIT: 9440653831b00dbc4711f59e8a23a06af1999405
 permissions:
   contents: read
 jobs:
@@ -74,8 +72,6 @@ jobs:
             buildScript/lib/olcrtc-src/main.go \
             buildScript/lib/olcrtc-src/main_test.go \
             buildScript/lib/olcrtc-src/go.mod \
-            buildScript/lib/protonvpn.sh \
-            buildScript/lib/protonvpn-src \
             buildScript/lib/core/get_source_env.sh \
             buildScript/init/env.sh \
             buildScript/init/env_ndk.sh \
@@ -87,7 +83,7 @@ jobs:
         with:
           path: |
             app/executableSo
-          key: ${{ hashFiles('.github/workflows/*', 'sidecars_status') }}-${{ env.MIERU_VERSION }}-${{ env.MDVPN_COMMIT }}-${{ env.NAIVE_VERSION }}-${{ env.OLCRTC_COMMIT }}-${{ env.PROTON_COMMIT }}-sidecars
+          key: ${{ hashFiles('.github/workflows/*', 'sidecars_status') }}-${{ env.MIERU_VERSION }}-${{ env.MDVPN_COMMIT }}-${{ env.NAIVE_VERSION }}-${{ env.OLCRTC_COMMIT }}-sidecars
       - name: Install Go from the feed (golang/go master tip)
         if: steps.cache.outputs.cache-hit != 'true'
         uses: Capricornus007/repo/.github/actions/setup-feed-go@master
@@ -103,9 +99,6 @@ jobs:
       - name: olcRTC Build
         if: steps.cache.outputs.cache-hit != 'true'
         run: ./run lib olcrtc
-      - name: Proton Build
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: ./run lib protonvpn
       - name: Upload Sidecars
         uses: actions/upload-artifact@v7 # v7
         with:
@@ -135,7 +128,6 @@ jobs:
       - name: Verify Sidecar Artifacts
         run: |
           for abi in arm64-v8a armeabi-v7a x86 x86_64; do
-            for so in libmieru.so libmasterdnsvpn.so libnaive.so libolcrtc.so libprotonvpn.so; do
               if [ ! -f "app/executableSo/$abi/$so" ]; then
                 echo "Error: missing app/executableSo/$abi/$so (sidecar artifact missing)" >&2
                 exit 1
@@ -145,7 +137,6 @@ jobs:
           # 「檔在」不等於「能用」：快取/artifact 還原出來的 .so 只要 .arch 跟目錄對不上，
           # Gradle 就不會把它塞進包裡，紅燈要等到驗產物那層才亮。在這裡先擋掉。
           bash ./scripts/check-sidecar-elf.sh app/executableSo
-          ls -l app/executableSo/*/libprotonvpn.so
       - name: Gradle cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -188,23 +179,6 @@ jobs:
           APK=$(find app/build/outputs/apk -name '*arm64-v8a*.apk')
           APK=$(dirname $APK)
           echo "APK=$APK" >> $GITHUB_ENV
-
-      - name: Verify Proton sidecar in APKs
-        # 「憑什麼要讓它缺席」：包裡每個 ABI 都要有 libprotonvpn.so，缺了 Proton
-        # 取節點頁就不能用。前面的「Verify Sidecar Artifacts」只看下載到的 .so，
-        # 這一層驗的是打包後的實物。
-        shell: bash
-        env:
-          APK: ${{ env.APK }}
-        run: |
-          set -euo pipefail
-          shopt -s nullglob
-          apks=("$APK"/*.apk)
-          if [ "${#apks[@]}" -eq 0 ]; then
-            echo "::error::$APK 底下沒有任何 APK，無從驗起" >&2
-            exit 1
-          fi
-          bash ./scripts/check-apk-sidecars.sh "${apks[@]}"
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7

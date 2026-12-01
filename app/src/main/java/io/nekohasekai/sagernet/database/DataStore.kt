@@ -121,11 +121,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var appTLSVersion by configurationStore.string(Key.APP_TLS_VERSION)
     var spoofUserAgent by configurationStore.string(Key.SPOOF_USER_AGENT) { "" }
     var autoSelectLowestLatency by configurationStore.boolean(Key.AUTO_SELECT_LOWEST_LATENCY)
-    var protonWarningAccepted by configurationStore.boolean(Key.PROTON_WARNING_ACCEPTED)
-    var protonAutoLogin by configurationStore.boolean(Key.PROTON_AUTO_LOGIN)
 
-    // 只記「登進去的是哪個帳號」給 Proton 頁顯示；密碼、token 一律不進這裡。
-    var protonAccount by configurationStore.string(Key.PROTON_ACCOUNT) { "" }
 
     // isai：Clash API（外部面板存取）；clashApiSecret 走下面的自定義 getter（懶生成）。
     var enableClashAPI by configurationStore.boolean(Key.ENABLE_CLASH_API)
