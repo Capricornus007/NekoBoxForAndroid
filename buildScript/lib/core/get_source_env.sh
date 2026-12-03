@@ -82,7 +82,7 @@
 # 修法是把上游那兩行原值補回（不是跑 go mod tidy——tidy 會順帶刪掉我方 fork replace 的條目）。
 # 補完雜湊後換成「updates to go.mod needed」：同一組 tag 用 -mod=mod 解圖，Go 把 x/tools 抬到
 # v0.52.0（合併後的圖裡有人要求它），所以 1572fe6ab 那筆同時把它寫進 go.mod/go.sum。
-export COMMIT_SING_BOX="9a6a041c7736"
+export COMMIT_SING_BOX="5b3dd41fd2b8"
 # Human-readable sing-box version for the About screen. Pinned alongside the commit so the
 # build does not depend on tags being present in the CI clone (git describe there only
 # resolves a bare hash). Update this together with COMMIT_SING_BOX.
@@ -93,7 +93,15 @@ export COMMIT_SING_BOX="9a6a041c7736"
 # SINGBOX_VERSION 要一起改，scripts/check-core-pins.sh 段 1c 就是抓這個的——
 # 「Update sing-box core」那條 bot 只会盲目 +1 計數（它上一輪還寫 alpha.11-mod.41，
 # 就是沒跟上基號換代），換代要人對。
-export VERSION_SING_BOX="1.15.0-alpha.15-mod.1"
+# 2026-12-03 換基號 alpha.15→alpha.16：上游 tag v1.15.0-alpha.16（21ce047e1，2026-12-01
+# 18:36 +0800）的父提交 a713aee30 已在我方 1.15.x 歷史裡（git merge-base --is-ancestor
+# a713aee30 HEAD = 是），而 v1.15.0-alpha.16 本身**不在**我方歷史（HEAD 5b3dd41fd 不是它的
+# 祖先）——tag 打在 12-01，我方同期合的是 upstream/testing 另一條線，故基號取 alpha.16、
+# mod 計數歸 1。同輪 COMMIT_SING_BOX 9a6a041c7736（上輪 mod.1 的 pin）→ 5b3dd41fd2b8
+# 尖端（+41 commits：Go 1.26/quic-go v0.66.0/tailssh v1.106.1、multiplex min_streams 修復、
+# default_interface 優先序與 network reset、auto-redirect route address sets 收斂、
+# 移除 auto_redirect_tproxy_mark、fallback_delay 數值形態棄用）。
+export VERSION_SING_BOX="1.15.0-alpha.16-mod.1"
 export COMMIT_LIBNEKO="1dad84547be59ff2ec5ed7bd2339b0441929edfd"
 # wireguard-go includes the fd-path I/O activity callback API used by newer
 # sing-quic/quic-go integrations. This fork branch also fixes the callback to
